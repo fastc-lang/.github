@@ -1,46 +1,59 @@
-# fastc-lang
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/fastc-lang/.github/main/profile/assets/wordmark-dark.png">
+    <img src="https://raw.githubusercontent.com/fastc-lang/.github/main/profile/assets/wordmark-light.png" alt="fastC" width="440">
+  </picture>
+</p>
 
-We build [fastC](https://github.com/fastc-lang/fastc): a small systems language for a world where most code is written by an agent and reviewed by a human.
+<p align="center"><b>C, but safe and agent-friendly.</b><br>
+A small systems language for a world where most code is written by an agent and reviewed by a human.</p>
 
-fastC compiles to readable C11. It refuses to run anything at build time. Capabilities (`fs.read`, `net.connect`) are typed function arguments, so a function with no capability argument cannot do I/O. Public APIs carry `@requires` and `@ensures` contracts that the compiler discharges through a three tier pipeline: syntactic, Z3, and runtime.
+<p align="center">
+  <a href="https://www.fastc-lang.com">fastc-lang.com</a> ·
+  <a href="https://docs.fastc-lang.com/">Docs</a> ·
+  <a href="https://github.com/fastc-lang/fastC/discussions">Discussions</a> ·
+  <a href="mailto:support@fastc-lang.com">support@fastc-lang.com</a>
+</p>
 
-## What is here
+---
 
-| Repo | What it is |
-| --- | --- |
-| [fastc](https://github.com/fastc-lang/fastc) | The compiler. Rust workspace, emits C11, 337+ tests. |
-| [fastc-core-cli](https://github.com/fastc-lang/fastc-core-cli) | Argv access and flag parsing. |
-| [fastc-core-log](https://github.com/fastc-lang/fastc-core-log) | Structured leveled logging. |
-| [fastc-core-json](https://github.com/fastc-lang/fastc-core-json) | JSON encoder and integer field decoder. |
-| [fastc-core-toml](https://github.com/fastc-lang/fastc-core-toml) | Read only flat table TOML parser. |
-| [fastc-core-http](https://github.com/fastc-lang/fastc-core-http) | HTTP/1.1 client, gated on `CapNetConnect`. |
-| [fastc-core-uuid](https://github.com/fastc-lang/fastc-core-uuid) | UUID v4 generation and parsing (RFC 4122). |
-| [fastc-core-base64](https://github.com/fastc-lang/fastc-core-base64) | Base64 encoding and decoding (RFC 4648). |
-| [fastc-core-time](https://github.com/fastc-lang/fastc-core-time) | Wall clock time helpers. |
-| [fastc-core-crypto-primitives](https://github.com/fastc-lang/fastc-core-crypto-primitives) | SHA-256, HMAC-SHA-256, constant time compare, secure random. |
-| [fastc-core-regex](https://github.com/fastc-lang/fastc-core-regex) | Thompson NFA regex engine, no backreferences, linear time. |
-| [fastc-core-sqlite](https://github.com/fastc-lang/fastc-core-sqlite) | SQLite bindings via FFI to system libsqlite3. |
+**[fastC](https://github.com/fastc-lang/fastC)** compiles to readable C11 and refuses to run anything at build time. Capabilities (`fs.read`, `net.connect`) are typed function arguments, so a function with no capability argument cannot do I/O. Public APIs carry `@requires` and `@ensures` contracts that the compiler discharges through three tiers: syntactic, Z3, and runtime. A reviewer can tell what a function is allowed to do by reading its signature.
 
-The `fastc-core` set is the standard library preview. Each module ships a `v0.1.0` release. The code also lives inside the compiler prelude today; the standalone repos become installable via `fastc add` when the v1.1 vendor flow lands.
+### Why a new language
 
-## Why a new language
+C is everywhere and unsafe. Rust is safe and slow to compile. Zig is close but runs build scripts. Go ships a 2 MB hello world. None of them make capability-based I/O a first-class type, and none forbid executable build scripts at the language level. fastC picks four properties and holds them:
 
-C is everywhere and unsafe. Rust is safe and slow to compile. Zig is close but runs build scripts. Go ships a 2 MB hello world. None of them make capability based I/O a first class type, and none forbid executable build scripts at the language level.
+1. **Capabilities are typed function arguments**, not ambient authority.
+2. **Contracts on public APIs are mandatory**, lowered to runtime asserts and SMT-proven where possible.
+3. **No executable build steps and no central registry.** Dependencies are vendored and content-hashed.
+4. **The compile-time budget is enforced in CI**, not aspirational.
 
-fastC picks four properties and holds them:
+A hello world binary is **53 KB** stripped. Cross-compile to eight targets with one flag via `zig cc`. The full comparison with C, Rust, Zig and Go is in the [rubric](https://docs.fastc-lang.com/why/rubric/), with [benchmarks](https://docs.fastc-lang.com/why/benchmarks/).
 
-1. Capabilities are typed function arguments, not ambient authority.
-2. Contracts on public APIs are mandatory, lowered to runtime asserts and SMT proven where possible.
-3. The package system has no executable build steps and no central registry. Dependencies are vendored and content hashed.
-4. Compile time budget is enforced in CI, not aspirational.
+### What we build
 
-A hello world binary is 53 KB stripped. Cross compile to eight targets with one flag via `zig cc`. First compile success against four open weight LLMs is 12 out of 12 on T1 once the shipped cheatsheet is faithful.
+| repo | what it is |
+|---|---|
+| **[fastC](https://github.com/fastc-lang/fastC)** | The compiler, formatter, LSP and MCP server. Rust workspace, emits C11. |
+| **[fastc-core-cli](https://github.com/fastc-lang/fastc-core-cli)** | Argv access and flag parsing. |
+| **[fastc-core-log](https://github.com/fastc-lang/fastc-core-log)** | Structured leveled logging. |
+| **[fastc-core-json](https://github.com/fastc-lang/fastc-core-json)** | JSON encoder and integer-field decoder. |
+| **[fastc-core-toml](https://github.com/fastc-lang/fastc-core-toml)** | Read-only flat-table TOML parser. |
+| **[fastc-core-http](https://github.com/fastc-lang/fastc-core-http)** | HTTP/1.1 client, gated on `CapNetConnect`. |
+| **[fastc-core-uuid](https://github.com/fastc-lang/fastc-core-uuid)** | UUID v4 generation and parsing (RFC 4122). |
+| **[fastc-core-base64](https://github.com/fastc-lang/fastc-core-base64)** | Base64 encoding and decoding (RFC 4648). |
+| **[fastc-core-time](https://github.com/fastc-lang/fastc-core-time)** | Wall-clock time helpers. |
+| **[fastc-core-crypto-primitives](https://github.com/fastc-lang/fastc-core-crypto-primitives)** | SHA-256, HMAC-SHA-256, constant-time compare, secure random. |
+| **[fastc-core-regex](https://github.com/fastc-lang/fastc-core-regex)** | Thompson NFA regex engine: no backreferences, linear time. |
+| **[fastc-core-sqlite](https://github.com/fastc-lang/fastc-core-sqlite)** | SQLite bindings via FFI to system libsqlite3, cap-typed file I/O. |
 
-## Try it
+The `fastc-core` set is the standard library preview. Each module ships a `v0.1.0` release; the standalone repos become installable with `fastc add` when the vendor flow lands.
+
+### Try it
 
 ```bash
-git clone https://github.com/fastc-lang/fastc.git
-cd fastc
+git clone https://github.com/fastc-lang/fastC.git
+cd fastC
 cargo install --path crates/fastc
 
 fastc new my_project
@@ -48,17 +61,27 @@ cd my_project
 fastc run
 ```
 
-## Docs
+Then read [Getting started](https://docs.fastc-lang.com/getting-started/), the [language guide](https://docs.fastc-lang.com/language/) and the [CLI reference](https://docs.fastc-lang.com/cli/).
 
-- [Why fastC](https://docs.fastc-lang.com/why/) with the rubric, benchmarks, and FAQs.
-- [Getting started](https://docs.fastc-lang.com/getting-started/).
-- [Language guide](https://docs.fastc-lang.com/language/).
-- [CLI reference](https://docs.fastc-lang.com/cli/).
+### Contribute
 
-## Status
+Everything is open source under MIT, and contributions are welcome. You don't need to be a compiler engineer: a `fastc-core` module, a doc fix or an agent integration is a real contribution.
 
-v1.0 feature complete. Stages 0.1 through 2.1 shipped. The fastc-core launch set is in preview. Work continues on the vendor consumption flow and the standalone library split.
+- **Pick an issue:** look for [`good first issue`](https://github.com/search?q=org%3Afastc-lang+label%3A%22good+first+issue%22+is%3Aissue+is%3Aopen&type=issues) and [`help wanted`](https://github.com/search?q=org%3Afastc-lang+label%3A%22help+wanted%22+is%3Aissue+is%3Aopen&type=issues) across the org.
+- **Make agents fluent in fastC:** MCP setup for Claude Code, Codex, Gemini CLI and OpenCode, the cheatsheet as an Agent Skill, a VS Code extension. These are labelled [`agent-compat`](https://github.com/fastc-lang/fastC/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-compat) and [`integration`](https://github.com/fastc-lang/fastC/issues?q=is%3Aissue+is%3Aopen+label%3Aintegration).
+- **Grow the standard library:** bring a `fastc-core` module up to the bar in [docs/ecosystem.md](https://github.com/fastc-lang/fastC/blob/main/docs/ecosystem.md), or propose a new one in [Ideas](https://github.com/fastc-lang/fastC/discussions/categories/ideas).
+- Read the [contributing guide](https://github.com/fastc-lang/.github/blob/main/CONTRIBUTING.md) and ask anything in [Q&A](https://github.com/fastc-lang/fastC/discussions/categories/q-a).
 
-## License
+### Status
 
-MIT.
+v1.0 is feature complete; stages 0.1 through 2.1 have shipped. The `fastc-core` launch set is in preview. Work continues on the vendor consumption flow and the standalone library split. See the [CHANGELOG](https://github.com/fastc-lang/fastC/blob/main/CHANGELOG.md).
+
+<sub>Security issues: please don't open a public issue. Use the repository's **Security** tab or email security@fastc-lang.com.</sub>
+
+## Contributors
+
+<!-- contributors:start -->
+
+Thank you to everyone who has contributed code, issues and ideas. Want to see your face here? Start with a [good first issue](https://github.com/search?q=org%3Afastc-lang+label%3A%22good+first+issue%22+is%3Aissue+is%3Aopen&type=issues) or say hello in [Discussions](https://github.com/fastc-lang/fastC/discussions).
+
+<!-- contributors:end -->

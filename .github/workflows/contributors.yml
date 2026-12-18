@@ -1,0 +1,48 @@
+name: Contributors
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"  # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: contributors
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the contributors wall
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/contributors.py --verbose
+
+      # Committing through the contents API makes github-actions[bot] the
+      # author of a signed commit, with no git identity to configure.
+      - name: Commit if the profile changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          if git diff --quiet -- profile/README.md; then
+            echo "No change."
+            exit 0
+          fi
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/contents/profile/README.md?ref=$BRANCH" --jq .sha)
+          base64 -w0 profile/README.md > "$RUNNER_TEMP/readme.b64"
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/profile/README.md" \
+            -f message="Update contributors" \
+            -f branch="$BRANCH" \
+            -f sha="$sha" \
+            -F content=@"$RUNNER_TEMP/readme.b64" \
+            --jq '"Committed " + .commit.sha'

@@ -1,0 +1,10 @@
+{
+  "org": "fastc-lang",
+  "owners": ["dipankar"],
+  "exclude": ["claude"],
+  "exclude_repos": [],
+  "since": {},
+  "board_url": "https://github.com/search?q=org%3Afastc-lang+label%3A%22good+first+issue%22+is%3Aissue+is%3Aopen&type=issues",
+  "discussions_url": "https://github.com/fastc-lang/fastC/discussions",
+  "max": 100
+}
