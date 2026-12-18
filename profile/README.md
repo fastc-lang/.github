@@ -5,8 +5,8 @@
   </picture>
 </p>
 
-<p align="center"><b>C, but safe and agent-friendly.</b><br>
-A small systems language for a world where most code is written by an agent and reviewed by a human.</p>
+<p align="center"><b>A systems language for verifiable AI-generated software.</b><br>
+Specify once. Generate freely. Verify independently.</p>
 
 <p align="center">
   <a href="https://www.fastc-lang.com">fastc-lang.com</a> ·
@@ -18,6 +18,18 @@ A small systems language for a world where most code is written by an agent and 
 ---
 
 **[fastC](https://github.com/fastc-lang/fastC)** compiles to readable C11 and refuses to run anything at build time. Capabilities (`fs.read`, `net.connect`) are typed function arguments, so a function with no capability argument cannot do I/O. Public APIs carry `@requires` and `@ensures` contracts that the compiler discharges through three tiers: syntactic, Z3, and runtime. A reviewer can tell what a function is allowed to do by reading its signature.
+
+### fastC 2.0: verification (in progress)
+
+1.0 checks contracts with a syntactic tier, an opt-in Z3 tier and a runtime trap. **2.0 makes verification the centre of the language**, aiming for the most practical correctness per millisecond, per megabyte and per dollar, so that even inexpensive models produce verified code when the compiler gives precise feedback. In progress:
+
+- `fastc prove --json` with stable obligation IDs, **counterexamples** and suggested repairs
+- **bit-precise** integer reasoning
+- verification levels V0–V3
+- **refinement types** (`type Port = u16 where self > 0`), loop invariants and ghost code
+- **spec files** with many interchangeable implementations
+
+The plan borrows ideas, not code, from Anthropic's research language [Rattle](https://github.com/anthropics/rattle). Track it on the [milestones](https://github.com/fastc-lang/fastC/milestones).
 
 ### Why a new language
 
@@ -69,12 +81,13 @@ Everything is open source under MIT, and contributions are welcome. You don't ne
 
 - **Pick an issue:** look for [`good first issue`](https://github.com/search?q=org%3Afastc-lang+label%3A%22good+first+issue%22+is%3Aissue+is%3Aopen&type=issues) and [`help wanted`](https://github.com/search?q=org%3Afastc-lang+label%3A%22help+wanted%22+is%3Aissue+is%3Aopen&type=issues) across the org.
 - **Make agents fluent in fastC:** MCP setup for Claude Code, Codex, Gemini CLI and OpenCode, the cheatsheet as an Agent Skill, a VS Code extension. These are labelled [`agent-compat`](https://github.com/fastc-lang/fastC/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-compat) and [`integration`](https://github.com/fastc-lang/fastC/issues?q=is%3Aissue+is%3Aopen+label%3Aintegration).
+- **Build the 2.0 verifier:** counterexamples, bit-precise integers, refinement types and spec files are all issues with file pointers and acceptance criteria. Look for [`verification`](https://github.com/fastc-lang/fastC/issues?q=is%3Aissue+is%3Aopen+label%3Averification) and [`agent-ready`](https://github.com/fastc-lang/fastC/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready).
 - **Grow the standard library:** bring a `fastc-core` module up to the bar in [docs/ecosystem.md](https://github.com/fastc-lang/fastC/blob/main/docs/ecosystem.md), or propose a new one in [Ideas](https://github.com/fastc-lang/fastC/discussions/categories/ideas).
 - Read the [contributing guide](https://github.com/fastc-lang/.github/blob/main/CONTRIBUTING.md) and ask anything in [Q&A](https://github.com/fastc-lang/fastC/discussions/categories/q-a).
 
 ### Status
 
-v1.0 is feature complete; stages 0.1 through 2.1 have shipped. The `fastc-core` launch set is in preview. Work continues on the vendor consumption flow and the standalone library split. See the [CHANGELOG](https://github.com/fastc-lang/fastC/blob/main/CHANGELOG.md).
+1.0 is feature-complete, and its first tagged release is being cut now. Getting there meant fixing CI so it passes for the first time, fixing a Linux compile failure, and fixing an unsound case in the Z3 tier. Each is recorded in the [CHANGELOG](https://github.com/fastc-lang/fastC/blob/main/CHANGELOG.md), and what "proven" means is set out in the [threat model](https://github.com/fastc-lang/fastC/blob/main/THREAT_MODEL.md). The `fastc-core` set is in preview. 2.0 (verification) is in progress.
 
 <sub>Security issues: please don't open a public issue. Use the repository's **Security** tab or email security@fastc-lang.com.</sub>
 
