@@ -44,22 +44,22 @@ A hello world binary is **53 KB** stripped. Cross-compile to eight targets with 
 
 ### What we build
 
-| repo | what it is |
-|---|---|
-| **[fastC](https://github.com/fastc-lang/fastC)** | The compiler, formatter, LSP and MCP server. Rust workspace, emits C11. |
-| **[fastc-core-cli](https://github.com/fastc-lang/fastc-core-cli)** | Argv access and flag parsing. |
-| **[fastc-core-log](https://github.com/fastc-lang/fastc-core-log)** | Structured leveled logging. |
-| **[fastc-core-json](https://github.com/fastc-lang/fastc-core-json)** | JSON encoder and integer-field decoder. |
-| **[fastc-core-toml](https://github.com/fastc-lang/fastc-core-toml)** | Read-only flat-table TOML parser. |
-| **[fastc-core-http](https://github.com/fastc-lang/fastc-core-http)** | HTTP/1.1 client, gated on `CapNetConnect`. |
-| **[fastc-core-uuid](https://github.com/fastc-lang/fastc-core-uuid)** | UUID v4 generation and parsing (RFC 4122). |
-| **[fastc-core-base64](https://github.com/fastc-lang/fastc-core-base64)** | Base64 encoding and decoding (RFC 4648). |
-| **[fastc-core-time](https://github.com/fastc-lang/fastc-core-time)** | Wall-clock time helpers. |
-| **[fastc-core-crypto-primitives](https://github.com/fastc-lang/fastc-core-crypto-primitives)** | SHA-256, HMAC-SHA-256, constant-time compare, secure random. |
-| **[fastc-core-regex](https://github.com/fastc-lang/fastc-core-regex)** | Thompson NFA regex engine: no backreferences, linear time. |
-| **[fastc-core-sqlite](https://github.com/fastc-lang/fastc-core-sqlite)** | SQLite bindings via FFI to system libsqlite3, cap-typed file I/O. |
+| repo | what it is | status |
+|---|---|---|
+| **[fastC](https://github.com/fastc-lang/fastC)** | The compiler, formatter, LSP and MCP server. Rust workspace, emits C11. | 1.0 feature-complete; 2.0 in progress |
+| **[fastc-core-cli](https://github.com/fastc-lang/fastc-core-cli)** | Argv access and flag parsing. | Works via the compiler prelude (`use cli::*`); repo has no code yet |
+| **[fastc-core-log](https://github.com/fastc-lang/fastc-core-log)** | Structured leveled logging. | Works via the compiler prelude (`use log::*`); repo has no code yet |
+| **[fastc-core-json](https://github.com/fastc-lang/fastc-core-json)** | JSON encoder and integer-field decoder. | Works via the compiler prelude (`use json::*`); repo has no code yet |
+| **[fastc-core-toml](https://github.com/fastc-lang/fastc-core-toml)** | Read-only flat-table TOML parser. | Works via the compiler prelude (`use toml::*`); repo has no code yet |
+| **[fastc-core-http](https://github.com/fastc-lang/fastc-core-http)** | HTTP/1.1 client, gated on `CapNetConnect`. | Works via the compiler prelude (`use http::*`); repo has no code yet |
+| **[fastc-core-uuid](https://github.com/fastc-lang/fastc-core-uuid)** | UUID v4 generation and parsing (RFC 4122). | **Not implemented yet** (planned, [#65](https://github.com/fastc-lang/fastC/issues/65)) |
+| **[fastc-core-base64](https://github.com/fastc-lang/fastc-core-base64)** | Base64 encoding and decoding (RFC 4648). | **Not implemented yet** (planned, [#65](https://github.com/fastc-lang/fastC/issues/65)) |
+| **[fastc-core-time](https://github.com/fastc-lang/fastc-core-time)** | Wall-clock time helpers. | Only `time::now`, via the prelude; the rest is planned ([#72](https://github.com/fastc-lang/fastC/issues/72)) |
+| **[fastc-core-crypto-primitives](https://github.com/fastc-lang/fastc-core-crypto-primitives)** | SHA-256, HMAC-SHA-256, constant-time compare, secure random. | **Not implemented yet** (planned, [#65](https://github.com/fastc-lang/fastC/issues/65)) |
+| **[fastc-core-regex](https://github.com/fastc-lang/fastc-core-regex)** | Thompson NFA regex engine: no backreferences, linear time. | **Not implemented yet** (planned, [#65](https://github.com/fastc-lang/fastC/issues/65)) |
+| **[fastc-core-sqlite](https://github.com/fastc-lang/fastc-core-sqlite)** | SQLite bindings via FFI to system libsqlite3, cap-typed file I/O. | **Not implemented yet** (planned, [#65](https://github.com/fastc-lang/fastC/issues/65)) |
 
-The `fastc-core` set is the standard library preview. Each module ships a `v0.1.0` release; the standalone repos become installable with `fastc add` when the vendor flow lands.
+The `fastc-core` repos are the planned standard library. **None of them contains code yet** (their `v0.1.0` releases included). Six modules work today through the compiler's built-in prelude; base64, uuid, crypto-primitives, regex and sqlite are not implemented yet ([fastC#65](https://github.com/fastc-lang/fastC/issues/65)). The repos become installable with `fastc add` once the code moves out of the prelude and the vendor flow lands.
 
 ### Try it
 
@@ -93,7 +93,7 @@ Everything is open source under MIT, and contributions are welcome. You don't ne
 
 ### Status
 
-1.0 is feature-complete, and its first tagged release is being cut now. Getting there meant fixing CI so it passes for the first time, fixing a Linux compile failure, and fixing an unsound case in the Z3 tier. Each is recorded in the [CHANGELOG](https://github.com/fastc-lang/fastC/blob/main/CHANGELOG.md), and what "proven" means is set out in the [threat model](https://github.com/fastc-lang/fastC/blob/main/THREAT_MODEL.md). The `fastc-core` set is in preview. 2.0 (verification) is in progress.
+1.0 is feature-complete, and its first tagged release is being cut now. Getting there meant fixing CI so it passes for the first time, fixing a Linux compile failure, and fixing an unsound case in the Z3 tier. Each is recorded in the [CHANGELOG](https://github.com/fastc-lang/fastC/blob/main/CHANGELOG.md), and what "proven" means is set out in the [threat model](https://github.com/fastc-lang/fastC/blob/main/THREAT_MODEL.md). Six `fastc-core` modules work via the prelude; the other five are planned for 1.x. 2.0 (verification) is in progress.
 
 <sub>Security issues: please don't open a public issue. Use the repository's **Security** tab or email security@fastc-lang.com.</sub>
 
