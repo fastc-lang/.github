@@ -19,17 +19,20 @@ Specify once. Generate freely. Verify independently.</p>
 
 **[fastC](https://github.com/fastc-lang/fastC)** compiles to readable C11 and refuses to run anything at build time. Capabilities (`fs.read`, `net.connect`) are typed function arguments, so a function with no capability argument cannot do I/O. Public APIs carry `@requires` and `@ensures` contracts that the compiler discharges through three tiers: syntactic, Z3, and runtime. A reviewer can tell what a function is allowed to do by reading its signature.
 
-### fastC 2.0: verification (in progress)
+### Verification
 
-1.0 checks contracts with a syntactic tier, an opt-in Z3 tier and a runtime trap. **2.0 makes verification the centre of the language**, aiming for the most practical correctness per millisecond, per megabyte and per dollar, so that even inexpensive models produce verified code when the compiler gives precise feedback. In progress:
+fastC aims for the most practical correctness per millisecond, per megabyte and per dollar, so that even inexpensive models produce verified code when the compiler gives precise feedback.
 
-- `fastc prove --json` with stable obligation IDs, **counterexamples** and suggested repairs
-- **bit-precise** integer reasoning
-- verification levels V0–V3
-- **refinement types** (`type Port = u16 where self > 0`), loop invariants and ghost code
-- **spec files** with many interchangeable implementations
+- **Shipped in [1.1](https://github.com/fastc-lang/fastC/releases/tag/v1.1):**
+  - `fastc prove` with stable obligation IDs, bit-precise **counterexamples** and Z3-verified repair suggestions
+  - path-sensitive proofs
+  - verification levels V0–V3
+  - a proof cache and spec-weakening detection
+  - an MCP `prove` tool and an Agent Skill
+- **Next in 1.x:** **refinement types** (`type Port = u16 where self > 0`), loop invariants, **spec files** with many interchangeable implementations, and `fastc mutate` / `fastc review` for catching specs that prove the wrong thing.
+- **2.0:** release builds require proofs by default.
 
-The plan borrows ideas, not code, from Anthropic's research language [Rattle](https://github.com/anthropics/rattle). Track it on the [milestones](https://github.com/fastc-lang/fastC/milestones).
+The design borrows ideas, not code, from Anthropic's research language [Rattle](https://github.com/anthropics/rattle); fastC is not affiliated with Anthropic. Track it on the [milestones](https://github.com/fastc-lang/fastC/milestones).
 
 ### Why a new language
 
@@ -46,7 +49,7 @@ A hello world binary is **53 KB** stripped. Cross-compile to eight targets with 
 
 | repo | what it is | status |
 |---|---|---|
-| **[fastC](https://github.com/fastc-lang/fastC)** | The compiler, formatter, LSP and MCP server. Rust workspace, emits C11. | 1.0 feature-complete; 2.0 in progress |
+| **[fastC](https://github.com/fastc-lang/fastC)** | The compiler, formatter, LSP and MCP server. Rust workspace, emits C11. | [1.1](https://github.com/fastc-lang/fastC/releases/tag/v1.1) released; more verification in 1.x |
 | **[fastc-core-cli](https://github.com/fastc-lang/fastc-core-cli)** | Argv access and flag parsing. | Works via the compiler prelude (`use cli::*`); repo has no code yet |
 | **[fastc-core-log](https://github.com/fastc-lang/fastc-core-log)** | Structured leveled logging. | Works via the compiler prelude (`use log::*`); repo has no code yet |
 | **[fastc-core-json](https://github.com/fastc-lang/fastc-core-json)** | JSON encoder and integer-field decoder. | Works via the compiler prelude (`use json::*`); repo has no code yet |
