@@ -93,7 +93,7 @@ Everything is open source under MIT, and contributions are welcome. You don't ne
 
 ### Status
 
-1.0 is feature-complete, and its first tagged release is being cut now. Getting there meant fixing CI so it passes for the first time, fixing a Linux compile failure, and fixing an unsound case in the Z3 tier. Each is recorded in the [CHANGELOG](https://github.com/fastc-lang/fastC/blob/main/CHANGELOG.md), and what "proven" means is set out in the [threat model](https://github.com/fastc-lang/fastC/blob/main/THREAT_MODEL.md). Six `fastc-core` modules work via the prelude; the other five are planned for 1.x. 2.0 (verification) is in progress.
+**[fastC 1.0](https://github.com/fastc-lang/fastC/releases/tag/v1.0) is released** (2026-12-19). Its binaries are signed with cosign and carry SLSA provenance. Getting there meant fixing CI so it passes for the first time, an unsound case in the Z3 tier, a Linux compile failure, and several miscompilations: short-circuit checks, `for` and `defer`, and constants. All of these are in the [CHANGELOG](https://github.com/fastc-lang/fastC/blob/main/CHANGELOG.md), and what "proven" means is in the [threat model](https://github.com/fastc-lang/fastC/blob/main/THREAT_MODEL.md). Six `fastc-core` modules work via the prelude; the other five are planned. Verification features (`fastc prove`, counterexamples, verification levels) arrive in 1.x minors, and 2.0 makes proofs the default for release builds ([DIRECTION.md](https://github.com/fastc-lang/fastC/blob/main/DIRECTION.md)).
 
 <sub>Security issues: please don't open a public issue. Use the repository's **Security** tab or email security@fastc-lang.com.</sub>
 
