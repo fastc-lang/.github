@@ -77,6 +77,8 @@ Then read [Getting started](https://docs.fastc-lang.com/getting-started/), the [
 
 ### Contribute
 
+> **Outside pull requests open after the 2.0 release.** Until then, bug reports, design feedback and [RFCs](https://github.com/fastc-lang/fastC/tree/main/docs/rfcs) are welcome, and every planned item is a public issue. Issues labelled [`contributor-ready`](https://github.com/fastc-lang/fastC/issues?q=is%3Aissue+is%3Aopen+label%3Acontributor-ready) are scoped for when contributions open.
+
 Everything is open source under MIT, and contributions are welcome. You don't need to be a compiler engineer: a `fastc-core` module, a doc fix or an agent integration is a real contribution.
 
 - **Pick an issue:** look for [`good first issue`](https://github.com/search?q=org%3Afastc-lang+label%3A%22good+first+issue%22+is%3Aissue+is%3Aopen&type=issues) and [`help wanted`](https://github.com/search?q=org%3Afastc-lang+label%3A%22help+wanted%22+is%3Aissue+is%3Aopen&type=issues) across the org.

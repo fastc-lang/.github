@@ -7,6 +7,10 @@ fastC is a small systems language that compiles to readable C11, with capability
 - **Compiler and tooling:** [fastC](https://github.com/fastc-lang/fastC): compiler, formatter, LSP and MCP server.
 - **Standard library preview (`fastc-core`):** [cli](https://github.com/fastc-lang/fastc-core-cli), [log](https://github.com/fastc-lang/fastc-core-log), [json](https://github.com/fastc-lang/fastc-core-json), [toml](https://github.com/fastc-lang/fastc-core-toml), [http](https://github.com/fastc-lang/fastc-core-http), [uuid](https://github.com/fastc-lang/fastc-core-uuid), [base64](https://github.com/fastc-lang/fastc-core-base64), [time](https://github.com/fastc-lang/fastc-core-time), [crypto-primitives](https://github.com/fastc-lang/fastc-core-crypto-primitives), [regex](https://github.com/fastc-lang/fastc-core-regex) and [sqlite](https://github.com/fastc-lang/fastc-core-sqlite).
 
+## When contributions open
+
+**Outside pull requests to the compiler open after the fastC 2.0 release.** Until then the core team is landing the verification work, which reshapes the compiler's foundations. Bug reports, documentation gaps, design feedback on issues and [RFCs](https://github.com/fastc-lang/fastC/tree/main/docs/rfcs) are welcome now. Issues labelled `contributor-ready` are scoped for when contributions open: comment on one to register interest. See [DIRECTION.md](https://github.com/fastc-lang/fastC/blob/main/DIRECTION.md) for where the language is going.
+
 ## Ways to contribute
 
 You don't need to be a compiler engineer. Good starting points:
