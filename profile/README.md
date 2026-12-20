@@ -29,7 +29,12 @@ fastC aims for the most practical correctness per millisecond, per megabyte and 
   - verification levels V0–V3
   - a proof cache and spec-weakening detection
   - an MCP `prove` tool and an Agent Skill
-- **Next in 1.x:** **refinement types** (`type Port = u16 where self > 0`), loop invariants, **spec files** with many interchangeable implementations, and `fastc mutate` / `fastc review` for catching specs that prove the wrong thing.
+- **Shipped in [1.2](https://github.com/fastc-lang/fastC/releases/tag/v1.2):**
+  - **refinement types** (`type Port = u16 where self > 0`): every flow into a refined type is proven or checked at that point
+  - `@assert`, loop `@invariant` and `ghost let`, so `@ensures` on functions with loops can be proven
+  - `fastc mutate`, which mutates proven function bodies to find **spec gaps** (in the showcase, 6 of 22 mutants survive the first contract; the strengthened one kills all 22), and `fastc review`, a reviewer manifest of contracts and capabilities per function; both are also MCP tools
+  - `crypto` (SHA-256, HMAC-SHA256, constant-time compare, `random_bytes`; **not audited**) and a linear-time `regex` in the prelude, plus file, directory and process APIs behind capabilities
+- **Next, in 1.3 (planned):** modular verification (callee `@ensures` assumed at call sites), removing overflow and bounds checks the verifier proves can't fire, inspectable `res(T, E)`, differential soundness testing, and testing fastC with the agent harnesses of Claude Code, Codex and OpenCode. **Spec files** with many interchangeable implementations follow later in 1.x.
 - **2.0:** release builds require proofs by default.
 
 The design borrows ideas, not code, from Anthropic's research language [Rattle](https://github.com/anthropics/rattle); fastC is not affiliated with Anthropic. Track it on the [milestones](https://github.com/fastc-lang/fastC/milestones).
@@ -49,20 +54,20 @@ A hello world binary is **53 KB** stripped. Cross-compile to eight targets with 
 
 | repo | what it is | status |
 |---|---|---|
-| **[fastC](https://github.com/fastc-lang/fastC)** | The compiler, formatter, LSP and MCP server. Rust workspace, emits C11. | [1.1](https://github.com/fastc-lang/fastC/releases/tag/v1.1) released; more verification in 1.x |
+| **[fastC](https://github.com/fastc-lang/fastC)** | The compiler, formatter, LSP and MCP server. Rust workspace, emits C11. | [1.2](https://github.com/fastc-lang/fastC/releases/tag/v1.2) released; 1.3 in progress |
 | **[fastc-core-cli](https://github.com/fastc-lang/fastc-core-cli)** | Argv access and flag parsing. | Works via the compiler prelude (`use cli::*`); repo has no code yet |
 | **[fastc-core-log](https://github.com/fastc-lang/fastc-core-log)** | Structured leveled logging. | Works via the compiler prelude (`use log::*`); repo has no code yet |
 | **[fastc-core-json](https://github.com/fastc-lang/fastc-core-json)** | JSON encoder and integer-field decoder. | Works via the compiler prelude (`use json::*`); repo has no code yet |
 | **[fastc-core-toml](https://github.com/fastc-lang/fastc-core-toml)** | Read-only flat-table TOML parser. | Works via the compiler prelude (`use toml::*`); repo has no code yet |
 | **[fastc-core-http](https://github.com/fastc-lang/fastc-core-http)** | HTTP/1.1 client, gated on `CapNetConnect`. | Works via the compiler prelude (`use http::*`); repo has no code yet |
-| **[fastc-core-uuid](https://github.com/fastc-lang/fastc-core-uuid)** | UUID v4 generation and parsing (RFC 4122). | **Not implemented yet** (planned, [#65](https://github.com/fastc-lang/fastC/issues/65)) |
-| **[fastc-core-base64](https://github.com/fastc-lang/fastc-core-base64)** | Base64 encoding and decoding (RFC 4648). | **Not implemented yet** (planned, [#65](https://github.com/fastc-lang/fastC/issues/65)) |
-| **[fastc-core-time](https://github.com/fastc-lang/fastc-core-time)** | Wall-clock time helpers. | Only `time::now`, via the prelude; the rest is planned ([#72](https://github.com/fastc-lang/fastC/issues/72)) |
-| **[fastc-core-crypto-primitives](https://github.com/fastc-lang/fastc-core-crypto-primitives)** | SHA-256, HMAC-SHA-256, constant-time compare, secure random. | **Not implemented yet** (planned, [#65](https://github.com/fastc-lang/fastC/issues/65)) |
-| **[fastc-core-regex](https://github.com/fastc-lang/fastc-core-regex)** | Thompson NFA regex engine: no backreferences, linear time. | **Not implemented yet** (planned, [#65](https://github.com/fastc-lang/fastC/issues/65)) |
+| **[fastc-core-uuid](https://github.com/fastc-lang/fastc-core-uuid)** | UUID v4 generation and parsing (RFC 4122). | Works via the compiler prelude since 1.1 (`use uuid::*`); repo has no code yet |
+| **[fastc-core-base64](https://github.com/fastc-lang/fastc-core-base64)** | Base64 encoding and decoding (RFC 4648). | Works via the compiler prelude since 1.1 (`use base64::*`); repo has no code yet |
+| **[fastc-core-time](https://github.com/fastc-lang/fastc-core-time)** | Wall-clock time helpers. | Works via the compiler prelude (`now`, `now_ms`, `monotonic_ns`, `Duration`, ISO 8601 since 1.1); repo has no code yet |
+| **[fastc-core-crypto-primitives](https://github.com/fastc-lang/fastc-core-crypto-primitives)** | SHA-256, HMAC-SHA-256, constant-time compare, secure random. | Works via the compiler prelude since 1.2 (`mod crypto`); **not audited**; repo has no code yet |
+| **[fastc-core-regex](https://github.com/fastc-lang/fastc-core-regex)** | Thompson NFA regex engine: no backreferences, linear time. | Works via the compiler prelude since 1.2 (`mod regex`); repo has no code yet |
 | **[fastc-core-sqlite](https://github.com/fastc-lang/fastc-core-sqlite)** | SQLite bindings via FFI to system libsqlite3, cap-typed file I/O. | **Not implemented yet** (planned, [#65](https://github.com/fastc-lang/fastC/issues/65)) |
 
-The `fastc-core` repos are the planned standard library. **None of them contains code yet** (their `v0.1.0` releases included). Six modules work today through the compiler's built-in prelude; base64, uuid, crypto-primitives, regex and sqlite are not implemented yet ([fastC#65](https://github.com/fastc-lang/fastC/issues/65)). The repos become installable with `fastc add` once the code moves out of the prelude and the vendor flow lands.
+The `fastc-core` repos are the planned standard library. **None of them contains code yet** (their `v0.1.0` releases included). Ten of the eleven work today through the compiler's built-in prelude (base64 and uuid since 1.1, crypto-primitives and regex since 1.2); sqlite is not implemented yet ([fastC#65](https://github.com/fastc-lang/fastC/issues/65)). The repos become installable with `fastc add` once the code moves out of the prelude and the vendor flow lands.
 
 ### Try it
 
@@ -86,7 +91,7 @@ Everything is open source under MIT, and contributions are welcome. You don't ne
 
 - **Pick an issue:** look for [`good first issue`](https://github.com/search?q=org%3Afastc-lang+label%3A%22good+first+issue%22+is%3Aissue+is%3Aopen&type=issues) and [`help wanted`](https://github.com/search?q=org%3Afastc-lang+label%3A%22help+wanted%22+is%3Aissue+is%3Aopen&type=issues) across the org.
 - **Make agents fluent in fastC:** MCP setup for Claude Code, Codex, Gemini CLI and OpenCode, the cheatsheet as an Agent Skill, a VS Code extension. These are labelled [`agent-compat`](https://github.com/fastc-lang/fastC/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-compat) and [`integration`](https://github.com/fastc-lang/fastC/issues?q=is%3Aissue+is%3Aopen+label%3Aintegration).
-- **Build the 2.0 verifier:** counterexamples, bit-precise integers, refinement types and spec files are all issues with file pointers and acceptance criteria. Look for [`verification`](https://github.com/fastc-lang/fastC/issues?q=is%3Aissue+is%3Aopen+label%3Averification) and [`agent-ready`](https://github.com/fastc-lang/fastC/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready).
+- **Build the 2.0 verifier:** modular verification, proven-check removal, bounded quantifiers and spec files are all issues with file pointers and acceptance criteria. Look for [`verification`](https://github.com/fastc-lang/fastC/issues?q=is%3Aissue+is%3Aopen+label%3Averification) and [`agent-ready`](https://github.com/fastc-lang/fastC/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready).
 - **Grow the standard library:** bring a `fastc-core` module up to the bar in [docs/ecosystem.md](https://github.com/fastc-lang/fastC/blob/main/docs/ecosystem.md), or propose a new one in [Ideas](https://github.com/fastc-lang/fastC/discussions/categories/ideas).
 - Read the [call for contributors](https://github.com/fastc-lang/fastC/discussions/37) and the [contributing guide](https://github.com/fastc-lang/.github/blob/main/CONTRIBUTING.md), [introduce yourself](https://github.com/fastc-lang/fastC/discussions/38), and ask anything in [Q&A](https://github.com/fastc-lang/fastC/discussions/categories/q-a).
 
@@ -96,7 +101,7 @@ Everything is open source under MIT, and contributions are welcome. You don't ne
 
 ### Status
 
-**[fastC 1.1](https://github.com/fastc-lang/fastC/releases/tag/v1.1) is released**, the first verification release. It adds `fastc prove` with stable obligation IDs, bit-precise **counterexamples** and Z3-verified repair suggestions, path-sensitive proofs, verification levels V0–V3, a proof cache, `fastc diff --deny-weakening`, an MCP `prove` tool and an Agent Skill. It also adds `base64`/`hex`/`uuid`/`time` to the standard library. Binaries are signed with cosign and carry SLSA provenance. See the [showcase](https://github.com/fastc-lang/fastC/tree/main/examples/showcase/agent-bug), what "proven" means in the [threat model](https://github.com/fastc-lang/fastC/blob/main/THREAT_MODEL.md), and the plan in [DIRECTION.md](https://github.com/fastc-lang/fastC/blob/main/DIRECTION.md): more verification in 1.x, and proofs by default for release builds in 2.0.
+**[fastC 1.2](https://github.com/fastc-lang/fastC/releases/tag/v1.2) is released.** It adds refinement types, `@assert`, loop invariants and ghost code, and two spec-quality tools: `fastc mutate` (does the contract actually pin the function down?) and `fastc review` (a reviewer manifest, with `--since` for what changed). The prelude gains `crypto` (SHA-256, HMAC, constant-time compare, `random_bytes`; not audited, use libsodium via FFI for production secrets), a linear-time `regex`, and file, directory and process APIs. It builds on [1.1](https://github.com/fastc-lang/fastC/releases/tag/v1.1): `fastc prove` with counterexamples and verified repair suggestions, verification levels V0–V3, a proof cache and an MCP `prove` tool. Binaries are signed with cosign and carry SLSA provenance. See the [showcase](https://github.com/fastc-lang/fastC/tree/main/examples/showcase/agent-bug), what "proven" means in the [threat model](https://github.com/fastc-lang/fastC/blob/main/THREAT_MODEL.md), and the plan in [DIRECTION.md](https://github.com/fastc-lang/fastC/blob/main/DIRECTION.md): 1.3 next (modular verification, removing proven checks), and proofs by default (V3) for release builds in 2.0.
 
 <sub>Security issues: please don't open a public issue. Use the repository's **Security** tab or email security@fastc-lang.com.</sub>
 
