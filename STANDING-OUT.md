@@ -2,7 +2,7 @@
 
 A contribution is good. One that people can find, that you can explain in an interview, and that leads to your next piece of work is better. None of this is required; it's what tends to help if you want your open-source work to count.
 
-Outside pull requests to the compiler and `fastc-core` open after the 2.0 release (see [CONTRIBUTING.md](CONTRIBUTING.md#when-contributions-open)). Until then, bug reports, design feedback, RFCs and pull requests to our curated lists are the ways in, and they count.
+Outside pull requests to the compiler and `fastc-core` are welcome now: start with a `good first issue` or `contributor-ready` issue and comment to claim it (see [CONTRIBUTING.md](CONTRIBUTING.md#when-contributions-open)). Bug reports, design feedback, RFCs and pull requests to our curated lists count too.
 
 ## 1. Make your work easy to find
 
@@ -14,16 +14,14 @@ Do these because they're true. Mass-starring and follow-for-follow get noticed f
 
 ## 2. Be visible in the conversation
 
-This is where you can make the most difference before 2.0.
-
 - **Report bugs well.** A minimal `.fc` reproduction, the fastC version and the exact error are worth more than a long description.
 - **Give design feedback** on `verification` and `research` issues, and on [RFCs](https://github.com/fastc-lang/fastC/tree/main/docs/rfcs).
 - **Answer questions** in [Q&A](https://github.com/fastc-lang/fastC/discussions/categories/q-a).
-- **Register interest** on a `contributor-ready` issue with a two-line plan, so you're first in line when pull requests open.
+- **Claim an issue** with a two-line plan before you start, so nobody duplicates your work.
 
 ## 3. Contributor team
 
-fastc-lang has contributor teams with triage access on public repositories. Once outside pull requests are open, invitations are considered after at least four merged pull requests in fastc-lang. Careful bug reports and helpful answers count in your favour too.
+fastc-lang has contributor teams with triage access on public repositories. Invitations are considered after at least four merged pull requests in fastc-lang. Careful bug reports and helpful answers count in your favour too.
 
 ## 4. Put it on your CV
 

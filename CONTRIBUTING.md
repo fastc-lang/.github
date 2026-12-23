@@ -9,7 +9,7 @@ fastC is a small systems language that compiles to readable C11, with capability
 
 ## When contributions open
 
-**Outside pull requests to the compiler open after the fastC 2.0 release.** Until then the core team is landing the verification work, which reshapes the compiler's foundations. Bug reports, documentation gaps, design feedback on issues and [RFCs](https://github.com/fastc-lang/fastC/tree/main/docs/rfcs) are welcome now. Issues labelled `contributor-ready` are scoped for when contributions open: comment on one to register interest. See [DIRECTION.md](https://github.com/fastc-lang/fastC/blob/main/DIRECTION.md) for where the language is going.
+**Outside pull requests are welcome now**, to the compiler and to `fastc-core`. Start with an issue labelled [`good first issue`](https://github.com/search?q=org%3Afastc-lang+label%3A%22good+first+issue%22+is%3Aissue+is%3Aopen&type=issues) or [`contributor-ready`](https://github.com/search?q=org%3Afastc-lang+label%3Acontributor-ready+is%3Aissue+is%3Aopen&type=issues), and comment on it to claim it before you start. Bug reports, documentation gaps, design feedback on issues and [RFCs](https://github.com/fastc-lang/fastC/tree/main/docs/rfcs) are welcome too. The core team is also landing the verification work, which reshapes the compiler's foundations, so for larger compiler changes ask in the issue first. See [DIRECTION.md](https://github.com/fastc-lang/fastC/blob/main/DIRECTION.md) for where the language is going.
 
 ## Ways to contribute
 
@@ -26,7 +26,8 @@ You don't need to be a compiler engineer. Good starting points:
 
 Look for these labels across the org:
 
-- [`contributor-ready`](https://github.com/search?q=org%3Afastc-lang+label%3Acontributor-ready+is%3Aissue+is%3Aopen&type=issues): well-scoped for an outside contributor; the first issues open to outside pull requests after 2.0. Comment now to register interest.
+- [`good first issue`](https://github.com/search?q=org%3Afastc-lang+label%3A%22good+first+issue%22+is%3Aissue+is%3Aopen&type=issues): small and self-contained, with the files to change named. The best place to start.
+- [`contributor-ready`](https://github.com/search?q=org%3Afastc-lang+label%3Acontributor-ready+is%3Aissue+is%3Aopen&type=issues): well-scoped for an outside contributor. Comment to claim one.
 - [`help wanted`](https://github.com/search?q=org%3Afastc-lang+label%3A%22help+wanted%22+is%3Aissue+is%3Aopen&type=issues): maintainers would welcome a contribution.
 - `agent-compat`: making coding agents write correct fastC.
 - `integration`: connecting fastC to an editor, coding agent or build tool.
