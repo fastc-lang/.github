@@ -82,11 +82,30 @@ Then read [Getting started](https://docs.fastc-lang.com/getting-started/), the [
 
 Everything is open source under MIT. fastC is maintained, with public issues and an RFC process; outside pull requests open after 2.0. When they do, you won't need to be a compiler engineer: a `fastc-core` module, a doc fix or an agent integration will be a real contribution.
 
-- **Pick an issue:** look for [`good first issue`](https://github.com/search?q=org%3Afastc-lang+label%3A%22good+first+issue%22+is%3Aissue+is%3Aopen&type=issues) and [`help wanted`](https://github.com/search?q=org%3Afastc-lang+label%3A%22help+wanted%22+is%3Aissue+is%3Aopen&type=issues) across the org.
+- **Pick an issue:** look for [`contributor-ready`](https://github.com/search?q=org%3Afastc-lang+label%3Acontributor-ready+is%3Aissue+is%3Aopen&type=issues) and [`help wanted`](https://github.com/search?q=org%3Afastc-lang+label%3A%22help+wanted%22+is%3Aissue+is%3Aopen&type=issues) across the org.
 - **Make agents fluent in fastC:** MCP setup for Claude Code, Codex, Gemini CLI and OpenCode, the cheatsheet as an Agent Skill, a VS Code extension. These are labelled [`agent-compat`](https://github.com/fastc-lang/fastC/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-compat) and [`integration`](https://github.com/fastc-lang/fastC/issues?q=is%3Aissue+is%3Aopen+label%3Aintegration).
 - **Follow the verifier work:** bounded quantifiers, the assumptions ledger, proof bundles, proof certificates and the verified-compiler goal are all issues with file pointers and acceptance criteria. Look for [`verification`](https://github.com/fastc-lang/fastC/issues?q=is%3Aissue+is%3Aopen+label%3Averification) and [`agent-ready`](https://github.com/fastc-lang/fastC/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready).
 - **Grow the standard library:** bring a `fastc-core` module up to the bar in [docs/ecosystem.md](https://github.com/fastc-lang/fastC/blob/main/docs/ecosystem.md), or propose a new one in [Ideas](https://github.com/fastc-lang/fastC/discussions/categories/ideas).
 - Read the [call for contributors](https://github.com/fastc-lang/fastC/discussions/37) and the [contributing guide](https://github.com/fastc-lang/.github/blob/main/CONTRIBUTING.md), [introduce yourself](https://github.com/fastc-lang/fastC/discussions/38), and ask anything in [Q&A](https://github.com/fastc-lang/fastC/discussions/categories/q-a).
+
+### Pick a track
+
+Outside pull requests to the compiler and `fastc-core` open after 2.0, but every track below has something useful to do now: report a bug or a missing API, give design feedback, or comment on an issue to register interest. Issues labelled [`contributor-ready`](https://github.com/search?q=repo%3Afastc-lang%2FfastC+is%3Aissue+is%3Aopen+label%3Acontributor-ready&type=issues) are the first ones open to outside pull requests.
+
+- **Standard library**: [`area:stdlib` issues](https://github.com/search?q=repo%3Afastc-lang%2FfastC+is%3Aissue+is%3Aopen+label%3A%22area%3Astdlib%22&type=issues), plus package issues in [fastc-core](https://github.com/fastc-lang/fastc-core/issues)
+- **Agents and editors**: [`integration` and `agent-compat` issues](https://github.com/search?q=repo%3Afastc-lang%2FfastC+is%3Aissue+is%3Aopen+label%3Aintegration%2Cagent-compat&type=issues)
+- **Benchmarks**: [`benchmark` issues](https://github.com/search?q=repo%3Afastc-lang%2FfastC+is%3Aissue+is%3Aopen+label%3Abenchmark&type=issues)
+- **Verification research**: [`research` issues](https://github.com/search?q=repo%3Afastc-lang%2FfastC+is%3Aissue+is%3Aopen+label%3Aresearch&type=issues), where design feedback is welcome now
+- **No code: docs and content**: [`documentation` issues](https://github.com/search?q=repo%3Afastc-lang%2FfastC+is%3Aissue+is%3Aopen+label%3Adocumentation&type=issues)
+
+Pull requests are open now on our curated lists, [awesome-safe-systems-languages](https://github.com/fastc-lang/awesome-safe-systems-languages#contributing) and [awesome-verified-compilers](https://github.com/fastc-lang/awesome-verified-compilers#contributing).
+
+### Finished one? Try a second project
+
+- **fastC ↔ fastc-core**: most `fastc-core` packages are facades over the compiler's prelude modules, so a standard-library change lands in fastC first and the package follows.
+- **fastC verifier → awesome-verified-compilers**: the list maps the verified and certifying compilers that fastC's verification work learns from; if you follow the verifier issues, you'll know entries worth adding.
+
+Once you have a merged pull request in a public fastc-lang repository, you can add yourself to **[fastC talent](https://github.com/fastc-lang/talent)**, which links your merged work. Tips on making your work count: **[STANDING-OUT.md](https://github.com/fastc-lang/.github/blob/main/STANDING-OUT.md)**.
 
 ### Also from fastc-lang
 

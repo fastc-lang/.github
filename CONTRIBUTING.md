@@ -26,9 +26,14 @@ You don't need to be a compiler engineer. Good starting points:
 
 Look for these labels across the org:
 
-- [`good first issue`](https://github.com/search?q=org%3Afastc-lang+label%3A%22good+first+issue%22+is%3Aissue+is%3Aopen&type=issues): small, well-defined, good for a first contribution.
+- [`contributor-ready`](https://github.com/search?q=org%3Afastc-lang+label%3Acontributor-ready+is%3Aissue+is%3Aopen&type=issues): well-scoped for an outside contributor; the first issues open to outside pull requests after 2.0. Comment now to register interest.
 - [`help wanted`](https://github.com/search?q=org%3Afastc-lang+label%3A%22help+wanted%22+is%3Aissue+is%3Aopen&type=issues): maintainers would welcome a contribution.
 - `agent-compat`: making coding agents write correct fastC.
+- `integration`: connecting fastC to an editor, coding agent or build tool.
+- [`research`](https://github.com/search?q=org%3Afastc-lang+label%3Aresearch+is%3Aissue+is%3Aopen&type=issues): open questions, mostly about verification. Design feedback is welcome now.
+- `benchmark`: comparisons with other languages, measured reproducibly.
+
+Not sure where to begin? The [organisation profile](https://github.com/fastc-lang) groups open issues into tracks (standard library, agents and editors, benchmarks, verification research, docs) and suggests a second project. Our curated lists, [awesome-safe-systems-languages](https://github.com/fastc-lang/awesome-safe-systems-languages) and [awesome-verified-compilers](https://github.com/fastc-lang/awesome-verified-compilers), accept pull requests now.
 
 Issues without `help wanted` usually need a maintainer decision or access to release credentials. You're welcome to comment on them, but please check before starting a PR.
 
@@ -46,9 +51,11 @@ Comment on the issue to say you're working on it, so two people don't do the sam
 
 Commit messages should say what changed and why, in plain English. If you used a coding agent, that's fine (fastC is designed for it): you're responsible for understanding and standing behind every line in the PR.
 
-## What you get
+## Credit
 
-Every PR gets a review from a maintainer, and contributors are credited in the release notes and on the [organisation profile](https://github.com/fastc-lang).
+Every PR gets a review from a maintainer, and contributors are credited in the release notes and on the contributors wall on the [organisation profile](https://github.com/fastc-lang).
+
+Once you have a merged pull request in a public fastc-lang repository, you can add yourself to [fastC talent](https://github.com/fastc-lang/talent) ([how to join](https://github.com/fastc-lang/talent/blob/main/JOINING.md)); your page links your merged pull requests. For more ways to make your work count, read [Standing out as a fastC contributor](STANDING-OUT.md).
 
 ## Design questions and ideas
 
