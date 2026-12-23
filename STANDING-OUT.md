@@ -2,7 +2,7 @@
 
 A contribution is good. One that people can find, that you can explain in an interview, and that leads to your next piece of work is better. None of this is required; it's what tends to help if you want your open-source work to count.
 
-Outside pull requests to the compiler and `fastc-core` are welcome now: start with a `good first issue` or `contributor-ready` issue and comment to claim it (see [CONTRIBUTING.md](CONTRIBUTING.md#when-contributions-open)). Bug reports, design feedback, RFCs and pull requests to our curated lists count too.
+Outside pull requests to the compiler and `fastc-core` are welcome now: start with a `good first issue` or `contributor-ready` issue and comment to claim it (see [CONTRIBUTING.md](CONTRIBUTING.md#contributions-are-open)). Bug reports, design feedback, RFCs and pull requests to our curated lists count too.
 
 ## 1. Make your work easy to find
 
