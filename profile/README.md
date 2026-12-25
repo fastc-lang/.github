@@ -111,6 +111,10 @@ Once you have a merged pull request in a public fastc-lang repository, you can a
 
 <!-- contributors:start -->
 
+<p align="left">
+<a href="https://github.com/sribalan98"><img src="https://github.com/sribalan98.png?size=96" width="48" height="48" alt="sribalan98" title="sribalan98"></a>
+</p>
+
 Thank you to everyone who has contributed code, issues and ideas. Want to see your face here? Start with a [good first issue](https://github.com/search?q=org%3Afastc-lang+label%3A%22good+first+issue%22+is%3Aissue+is%3Aopen&type=issues) or say hello in [Discussions](https://github.com/fastc-lang/fastC/discussions).
 
 <!-- contributors:end -->
